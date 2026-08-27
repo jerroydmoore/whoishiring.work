@@ -12,7 +12,9 @@ async function loadStory(story) {
       where: { id: story.id },
       defaults: story,
     });
-    newStoryCount = isNewStory ? 1 : 0;
+    if (isNewStory) {
+      newStoryCount = 1;
+    }
   } catch (err) {
     console.error(`loadStory: Unable to findOrCreate story "${story.label}": ${err}. stack: ${err.stack}`);
     return [0, 0, 0];
@@ -29,7 +31,7 @@ async function loadStory(story) {
           where: { id: post.id },
           defaults: post,
         })
-        // eslint-disable-next-line no-loop-func
+
         .then(([, isNewPost]) => {
           debug(
             'post(%d, new=%s): %s...',

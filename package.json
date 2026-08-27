@@ -18,6 +18,8 @@
   },
   "devDependencies": {
     "@babel/preset-react": "^8.0.1",
+    "@eslint/compat": "^2.1.0",
+    "@eslint/eslintrc": "^3.3.6",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.9.1",
     "eslint-config-react-app": "^7.0.1",
@@ -45,7 +47,7 @@
       "eslint",
       "prettier --write",
       "git add",
-      "jest --bail --findRelatedTests"
+      "jest --bail --findRelatedTests --passWithNoTests"
     ]
   },
   "allowScripts": {

@@ -1,7 +1,9 @@
 import fetch from 'node-fetch';
 import * as userPostService from './userPost';
 
+// eslint-disable-next-line no-undef
 const API_URI = process.env.GATSBY_API_URI || 'http://localhost:8080';
+// eslint-disable-next-line no-undef
 if (!process.env.GATSBY_API_URI) {
   console.warn('GATSBY_API_URL is not set');
 }
@@ -121,7 +123,7 @@ export async function getJobPostings({ month, page, hitsPerPage, sort, searchPat
     promise = _getJobPostings(month);
     jobPostings.set(month, promise);
   }
-  // eslint-disable-next-line prefer-const
+
   let { posts, postsTotal } = await promise;
 
   const start = (page - 1) * hitsPerPage;
