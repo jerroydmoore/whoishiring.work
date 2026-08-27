@@ -55,7 +55,6 @@ const JobPostingsPage = ({
     setMonth(initialMonth);
   }
 
-  filterFlags = filterFlags || {};
   function updateJobPostingsPage(opts) {
     opts = {
       page: initialPageValue,
@@ -114,9 +113,13 @@ const JobPostingsPage = ({
       console.warn('params are bad');
       return;
     }
-    setJobPostings(null);
-    setErrMsg(null);
-    setJobCount(0);
+    // Deferred to a microtask so the reset isn't a synchronous setState call
+    // within the effect body, while still flushing before the setTimeout below.
+    queueMicrotask(() => {
+      setJobPostings(null);
+      setErrMsg(null);
+      setJobCount(0);
+    });
 
     // month can be null. Set it to the latest month
     if (!month) {

@@ -17,7 +17,7 @@ module.exports = {
     }
 
     let yieldCount = 0;
-    let max = -1;
+    let max;
 
     do {
       url.searchParams.set('page', page++);

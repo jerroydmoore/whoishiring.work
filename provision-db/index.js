@@ -20,12 +20,10 @@ async function createDatabaseIfNotExists(dbname) {
       await pg.query(`CREATE DATABASE ${dbname}`);
       console.log('Database created!');
     }
-  } catch (err) {
-    console.error(err);
-    process.exit(1);
   } finally {
     if (pg) {
       await pg.end();
+      // eslint-disable-next-line no-useless-assignment
       pg = undefined;
     }
     console.log('createDatabaseIfNotExists fin');
@@ -112,13 +110,11 @@ module.exports.main = async function main() {
         .map((x) => `GRANT ALL PRIVILEGES ON ${x} TO ${process.env.DB_USER}`)
         .join(';')
     );
-  } catch (err) {
-    console.error(err);
-    process.exit(1);
   } finally {
     if (pg) {
       console.log(`Closing database "${dbname}"...`);
       pg.end();
+      // eslint-disable-next-line no-useless-assignment
       pg = undefined;
     }
   }

@@ -54,7 +54,7 @@ async function main() {
     await startServer(app, parseInt(process.env.HTTP_PORT, 10));
   } catch (err) {
     logger.fatal({ err }, 'FATAL: failed to start http server');
-    process.exit(1);
+    throw err;
   }
 }
 

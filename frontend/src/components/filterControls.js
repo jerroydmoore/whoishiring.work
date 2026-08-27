@@ -8,7 +8,7 @@ const FilterControls = ({ onChange, searchPattern: initialSearchPattern, sort, f
   const [searchPattern, setSearchPattern] = useState(initialSearchPattern);
 
   let isDesc = sort && sort[0] === '-';
-  sort = !isDesc ? sort : sort.substr(1);
+  const sortField = !isDesc ? sort : sort.substr(1);
 
   function updateFromFromControl(setter) {
     return ({ target }) => {
@@ -43,7 +43,7 @@ const FilterControls = ({ onChange, searchPattern: initialSearchPattern, sort, f
   ));
 
   const onSortClick = (field) => {
-    isDesc = sort === field ? !isDesc : false;
+    isDesc = sortField === field ? !isDesc : false;
     onChange('sort', (isDesc ? '-' : '') + field);
   };
   const sortingButtons = [
@@ -51,7 +51,7 @@ const FilterControls = ({ onChange, searchPattern: initialSearchPattern, sort, f
     { label: 'Company', field: 'title' },
     // TODO add more fields to sort by
   ].map(({ label, field }) => {
-    const selected = field === sort;
+    const selected = field === sortField;
     const variant = selected ? 'primary' : 'light';
     const order = selected && isDesc ? DESC : ASC;
     return (

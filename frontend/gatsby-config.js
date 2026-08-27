@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 const short_name = 'Who is Hiring';
 const title = `HN: ${short_name}?`;
 const description = 'Aggregate, filter, and seach for monthly jobs posted on AskHN: Who is Hiring?';

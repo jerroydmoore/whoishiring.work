@@ -1,3 +1,4 @@
+/* eslint-disable n/no-extraneous-import */ 
 import js from '@eslint/js';
 import path from 'path';
 import { fileURLToPath } from 'url';
