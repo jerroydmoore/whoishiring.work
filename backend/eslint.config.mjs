@@ -7,6 +7,7 @@ import { defineConfig, globalIgnores } from "@eslint/config-helpers";
 import { FlatCompat } from "@eslint/eslintrc";
 import js from '@eslint/js';
 import { fixupConfigRules } from "@eslint/compat";
+import n from "eslint-plugin-n"
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,9 +19,10 @@ const __dirname = path.dirname(__filename);
 export default defineConfig([
   globalIgnores(['.eslintrc.js']),
   {
+    plugins: { n },
     extends: fixupConfigRules(compatWithRecommended.extends(
       js.configs.recommended,
-      "node",
+      "n/recommended-module",
       "plugin:jest/recommended"
     )),
     languageOptions: {
