@@ -1,4 +1,4 @@
 #!/bin/sh
 
-gatsby build
-gatsby serve -H 0.0.0.0 -p 8000
+# VITE_API_URI is read at build time, so build when the container starts.
+npm run build && exec npm run serve -- --host 0.0.0.0

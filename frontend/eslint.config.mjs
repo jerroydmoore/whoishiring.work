@@ -1,26 +1,15 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { createRequire } from 'module';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// frontend/node_modules carries its own stale copies of several eslint
-// packages (transitive deps of gatsby's bundled eslint@7). Resolve against
-// the repo root's node_modules instead, so this config always uses the
-// versions declared in the root package.json.
-const require = createRequire(path.join(__dirname, '..', 'package.json'));
-
-const js = require('@eslint/js');
-const globals = require('globals');
-const { defineConfig, globalIgnores } = require('@eslint/config-helpers');
-const react = require('eslint-plugin-react');
-const reactHooks = require('eslint-plugin-react-hooks');
-const jest = require('eslint-plugin-jest');
+// These packages are installed at the root of the repo.
+import js from '@eslint/js';
+import globals from 'globals';
+import { defineConfig, globalIgnores } from '@eslint/config-helpers';
+import react from 'eslint-plugin-react';
+import reactHooks from 'eslint-plugin-react-hooks';
+import jest from 'eslint-plugin-jest';
 
 export default defineConfig([
-  globalIgnores(['logs','*.log','npm-debug.log*','yarn-debug.log*','yarn-error.log*','pids','*.pid','*.seed','*.pid.lock','lib-cov','coverage','.nyc_output','.grunt','bower_components','.lock-wscript','build/Release','node_modules/','jspm_packages/','typings/','.npm','.eslintcache','.node_repl_history','*.tgz','.env*','.cache/','public','.DS_Store','yarn-error.log','.pnp/','.pnp.js','.yarn-integrity','public/']),
+  globalIgnores(['logs','*.log','npm-debug.log*','yarn-debug.log*','yarn-error.log*','pids','*.pid','*.seed','*.pid.lock','lib-cov','coverage','.nyc_output','.grunt','bower_components','.lock-wscript','build/Release','node_modules/','jspm_packages/','typings/','.npm','.eslintcache','.node_repl_history','*.tgz','.env*','dist/','.DS_Store','yarn-error.log','.pnp/','.pnp.js','.yarn-integrity']),
   {
+    files: ['**/*.{js,jsx,mjs}'],
     extends: [
       js.configs.recommended,
       react.configs.flat.recommended,

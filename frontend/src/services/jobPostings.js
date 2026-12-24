@@ -1,11 +1,9 @@
-import fetch from 'node-fetch';
 import * as userPostService from './userPost';
 
-// eslint-disable-next-line no-undef
-const API_URI = process.env.GATSBY_API_URI || 'http://localhost:8080';
-// eslint-disable-next-line no-undef
-if (!process.env.GATSBY_API_URI) {
-  console.warn('GATSBY_API_URL is not set');
+// Set VITE_API_URI to an empty string when the API is served from the same origin as the site.
+const API_URI = import.meta.env.VITE_API_URI ?? 'http://localhost:8080';
+if (import.meta.env.VITE_API_URI === undefined) {
+  console.warn('VITE_API_URI is not set');
 }
 
 let months = [];

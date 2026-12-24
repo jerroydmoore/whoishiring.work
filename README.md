@@ -58,7 +58,7 @@ This is the both the present and WIP features list. If there are features you wa
 All containers run in lambda functions with a manual trigger, except the populate-hn-data lambda function which runs every 15 minutes.
 The static assets from the frontend are copied into a S3 bucket with website capabilities turned on. CloudFront for this S3 website is enabled for caching and https services. The backend lambda function sits behind an API Gateway instance.
 
-One key limitation to hosting gatsbyJS projects in S3 buckets, is Cloudfront does not redirect urls with subfolders to the subfolder's index.html. This limitation was resolved using a Lambda@Edge function with a Cloudfront trigger to redirect urls missing the index.html.
+One key limitation to hosting the frontend in S3 buckets, is Cloudfront does not redirect urls with subfolders to the subfolder's index.html. This limitation was resolved using a Lambda@Edge function with a Cloudfront trigger to redirect urls missing the index.html.
 
 ### Deploying
 
@@ -69,12 +69,14 @@ The infrastructure is deployed via terraform. The ACM certificate for *.whoishir
 ```sh
 cd ./frontend
 npm ci
-GATSBY_API_URI="https://path.to/api" npm run build
-npm run deploy
+VITE_API_URI="https://path.to/api" npm run build
 ```
 
-Note that the environment variable `GATSBY_API_URI` and
-your AWS credentials must be set in order to run the deploy script.
+The site is built with [Vite](https://vite.dev). The build is plain static files in `./frontend/dist`, which any static file server can host. Serve `404.html` for paths that do not exist.
+
+`VITE_API_URI` is read at build time. Set it to an empty string if the API is served from the same address as the site. If it is not set, the site calls `http://localhost:8080`.
+
+There is no deploy script for now. The Gatsby plugin that uploaded the build to S3 was removed with Gatsby.
 
 #### Migration to Terraform
 
@@ -95,5 +97,5 @@ Assume the npm ci has already run
 ### Containerizing the frontend
 
 ```sh
-docker run -p 8000:8000 --rm -e "GATSBY_API_URI=https://path/to/api/server" whoishiringwork_frontend
+docker run -p 8000:8000 --rm -e "VITE_API_URI=https://path/to/api/server" whoishiringwork_frontend
 ```

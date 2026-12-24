@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { navigate } from 'gatsby';
+import { useNavigate } from 'react-router';
 
 import { getJobPostings, getMonths } from '../services/jobPostings';
 
@@ -17,12 +17,12 @@ const defaultValue = {
   sort: 'postedDate',
 };
 const encodeUriParam = (param) => encodeURIComponent(param).replace(/%20/g, '+');
-function gotoJobPostingsPage(month, params = '') {
+function getJobPostingsUri(month, params = '') {
   params = params.toString();
   if (params.length > 0) {
     params = '&' + params;
   }
-  navigate(`/jobPostings/?month=${encodeUriParam(month)}${params}`);
+  return `/jobPostings/?month=${encodeUriParam(month)}${params}`;
 }
 
 function validateOptionalDigitParam(value, defaultValue) {
@@ -43,9 +43,12 @@ const JobPostingsPage = ({
   page: initialPageValue,
   hitsPerPage: initialHitsPerPage,
   sort: initialSortValue,
-  filterFlags,
+  filterFlags = {},
   searchPattern,
 }) => {
+  const navigate = useNavigate();
+  const gotoJobPostingsPage = (month, params) => navigate(getJobPostingsUri(month, params));
+
   // month can be null. If month is null, it will be set to latest month
   // However, when the user changes month, the change propagates in initialMonth
   // We detect this with initialMonth !== month
