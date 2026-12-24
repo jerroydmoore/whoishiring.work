@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router';
 
 const SITE_TITLE = 'HN: Who is Hiring?';
-const SITE_URL = 'https://www.whoishiring.work';
+const SITE_URL = 'https://whoishiring.jerroyd.com';
 
 // The tags that are the same on every page are in index.html.
 const SEO = ({ title }) => {

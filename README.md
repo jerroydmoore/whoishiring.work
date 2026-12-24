@@ -1,6 +1,6 @@
 # whoishiring.work
 
-Runs the [whoishiring.work](https://www.whoishiring.work).
+Runs [whoishiring.jerroyd.com](https://whoishiring.jerroyd.com).
 
 ## Getting Started for Local Development
 
