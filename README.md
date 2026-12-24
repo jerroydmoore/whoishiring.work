@@ -11,10 +11,19 @@ docker compose up
 The frontend is served at <http://localhost:8000> and the backend is served at <http://localhost:8080>.
 The frontend container will live reload as you save your changes in the `./frontend` directory.
 
-You'll want to set environment variables `DB_ADMIN_PASSWORD` and `DB_ADMIN` using something like `direnv`.
+The API and the Hacker News loader share one SQLite file, kept in the `db-data` Docker volume. The tables are created on first start, and the loader fetches new posts every 15 minutes. To start again with an empty database, run `docker compose down -v`.
 
-#### Limitations
-The populate-hn-data function only runs once, whereas it runs every 15 minutes in production. If you need fresher data, re-run the function locally or point your frontend to consume the production API endpoint.
+### Importing the RDS data
+
+This copies the Postgres data into a new SQLite file and compares every row. It only reads from Postgres.
+
+```sh
+cd ./populate-hn-data
+npm ci
+PGHOST=... PGDATABASE=... PGUSER=... PGPASSWORD=... SQLITE_PATH=./whoishiring.db node scripts/import-from-postgres.js
+```
+
+To connect with SSL, download the [RDS certificate bundle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html), then set `PGSSLMODE=verify-full` and set `NODE_EXTRA_CA_CERTS` to the path of the bundle.
 
 ## Features
 
@@ -43,6 +52,8 @@ This is the both the present and WIP features list. If there are features you wa
 
 
 ## The Production Environment
+
+> This section describes the current AWS Lambda and RDS setup. The code now uses a local SQLite file, so the API and the loader must run on one server. Do not deploy this version to Lambda.
 
 All containers run in lambda functions with a manual trigger, except the populate-hn-data lambda function which runs every 15 minutes.
 The static assets from the frontend are copied into a S3 bucket with website capabilities turned on. CloudFront for this S3 website is enabled for caching and https services. The backend lambda function sits behind an API Gateway instance.

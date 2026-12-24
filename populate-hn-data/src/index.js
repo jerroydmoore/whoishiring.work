@@ -1,58 +1,48 @@
 const debug = require('debug')('app');
 const api = require('./hackerNewsApi');
 const transform = require('./transform');
-const { stories, posts } = require('./models');
+const { stories, posts, init } = require('./models');
 
 const HOWMANY_STORIES = parseInt(process.env.HOWMANY_STORIES, 10) || 1;
+// Keeps each INSERT well below SQLite's limit on statement length
+const BATCH_SIZE = 50;
 
 async function loadStory(story) {
-  let newStoryCount = 0;
+  let newStoryCount;
   try {
-    const [, isNewStory] = await stories.findOrCreate({
-      where: { id: story.id },
-      defaults: story,
-    });
-    if (isNewStory) {
-      newStoryCount = 1;
-    }
+    const existing = await stories.count({ where: { id: story.id } });
+    await stories.bulkCreate([story], { ignoreDuplicates: true });
+    newStoryCount = existing ? 0 : 1;
   } catch (err) {
-    console.error(`loadStory: Unable to findOrCreate story "${story.label}": ${err}. stack: ${err.stack}`);
+    console.error(`loadStory: Unable to save story "${story.label}": ${err}. stack: ${err.stack}`);
     return [0, 0, 0];
   }
 
-  const promises = [];
-  let totalPostCount = 0;
-  let newPostCount = 0;
+  const batch = [];
   for await (const data of api.getPostsByStoryIds(story.id)) {
     const post = transform.post(data);
-    if (post !== undefined) {
-      const p = posts
-        .findOrCreate({
-          where: { id: post.id },
-          defaults: post,
-        })
-
-        .then(([, isNewPost]) => {
-          debug(
-            'post(%d, new=%s): %s...',
-            ++totalPostCount,
-            isNewPost,
-            post.body.substr(0, 80).replace(/(?:\r\n|\r|\n)/g, ' ')
-          );
-          if (isNewPost) {
-            newPostCount++;
-          }
-        });
-
-      promises.push(p);
+    // deleted comments have no author or body
+    if (post !== undefined && post.author && post.body) {
+      batch.push(post);
     }
   }
-  await Promise.all(promises);
-  return [totalPostCount, newPostCount, newStoryCount];
+
+  const where = { storyId: story.id };
+  const before = await posts.count({ where });
+  for (let i = 0; i < batch.length; i += BATCH_SIZE) {
+    // existing posts are left as they are
+    await posts.bulkCreate(batch.slice(i, i + BATCH_SIZE), { ignoreDuplicates: true });
+  }
+  const newPostCount = (await posts.count({ where })) - before;
+  debug('story %d: %d posts, %d new', story.id, batch.length, newPostCount);
+
+  return [batch.length, newPostCount, newStoryCount];
 }
 
 module.exports.main = async function main() {
   try {
+    await init();
+
     let totalStoryCount = 0;
     const promises = [];
 
@@ -61,7 +51,14 @@ module.exports.main = async function main() {
       const story = transform.story(data);
       if (story !== undefined) {
         // validate story, then insert post
-        promises.push(loadStory(story));
+        promises.push(
+          loadStory(story).catch((err) => {
+            // let the other stories finish. The next run picks up what is missing.
+            console.error(`loadStory: Unable to load posts for "${story.label}": ${err.stack}`);
+            process.exitCode = 1;
+            return [0, 0, 0];
+          })
+        );
 
         if (++totalStoryCount >= HOWMANY_STORIES) {
           break;

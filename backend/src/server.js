@@ -8,6 +8,7 @@ const http = require('http');
 const logger = require('./logger');
 
 const app = require('./app');
+const db = require('./models');
 
 function startServer(app, httpPort) {
   if (!httpPort) {
@@ -51,6 +52,7 @@ function startServer(app, httpPort) {
 }
 async function main() {
   try {
+    await db.init();
     await startServer(app, parseInt(process.env.HTTP_PORT, 10));
   } catch (err) {
     logger.fatal({ err }, 'FATAL: failed to start http server');

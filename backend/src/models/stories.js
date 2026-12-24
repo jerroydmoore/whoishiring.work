@@ -8,7 +8,7 @@ module.exports = (sequelize, DataTypes) =>
         primaryKey: true,
       },
       label: {
-        type: DataTypes.STRING(14),
+        type: DataTypes.STRING(40),
         allowNull: false,
       },
       postedDate: {

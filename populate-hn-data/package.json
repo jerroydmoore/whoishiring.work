@@ -16,8 +16,10 @@
     "debug": "^4.1.1",
     "dotenv": "^17.4.2",
     "node-fetch": "^2.6.0",
-    "pg": "^8.11.5",
-    "pg-hstore": "^2.3.3",
-    "sequelize": "^5.21.3"
+    "sequelize": "^5.21.3",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "pg": "^8.23.1"
   }
 }

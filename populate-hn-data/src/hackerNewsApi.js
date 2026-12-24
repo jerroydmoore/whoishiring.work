@@ -2,7 +2,8 @@ const debug = require('debug')('app:hn-api');
 const { URL } = require('url');
 const fetch = require('node-fetch');
 
-const HACKERNEWS_API_URL = 'http://hn.algolia.com/api/v1/search_by_date';
+const HACKERNEWS_API_URL = 'https://hn.algolia.com/api/v1/search_by_date';
+const REQUEST_TIMEOUT_MS = 30000;
 // COVID-19 special post does not follow regex by adding the "right now" phrase:
 // https://news.ycombinator.com/item?id=22665398
 const whoIsHiringRegex = /^Ask HN: Who is hiring( right now)?\?/;
@@ -23,7 +24,10 @@ module.exports = {
       url.searchParams.set('page', page++);
 
       debug(`getItems ${url.href}`);
-      const response = await fetch(url.href);
+      const response = await fetch(url.href, { timeout: REQUEST_TIMEOUT_MS });
+      if (!response.ok) {
+        throw new Error(`Hacker News API returned ${response.status} ${response.statusText} for ${url.href}`);
+      }
       const body = await response.json();
 
       max = body.nbHits;

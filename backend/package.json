@@ -17,10 +17,9 @@
     "debug": "^4.1.1",
     "express": "^4.17.1",
     "express-pino-logger": "^4.0.0",
-    "pg": "^8.11.5",
-    "pg-hstore": "^2.3.3",
     "pino": "^5.15.0",
-    "sequelize": "^5.21.3"
+    "sequelize": "^5.21.3",
+    "sqlite3": "^5.1.7"
   },
   "devDependencies": {
     "dotenv": "^8.2.0",
