@@ -18,11 +18,18 @@
     "express": "^4.17.1",
     "express-pino-logger": "^4.0.0",
     "pino": "^5.15.0",
-    "sequelize": "^5.21.3",
-    "sqlite3": "^5.1.7"
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "dotenv": "^8.2.0",
     "pino-pretty": "^3.5.0"
+  },
+  "overrides": {
+    "node-gyp": "^13.2.0",
+    "sequelize": {
+      "uuid": "^11.1.1"
+    },
+    "tar": "^8.2.0"
   }
 }

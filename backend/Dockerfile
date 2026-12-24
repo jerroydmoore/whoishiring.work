@@ -1,5 +1,5 @@
 # This stage installs our modules
-FROM node:24-bullseye
+FROM node:24-trixie
 
 ENV container=docker NODE_ENV=production
 WORKDIR /app
@@ -24,7 +24,7 @@ COPY ./src ./src/
 
 CMD node ./src/server.js
 
-FROM node:24-bullseye AS develop
+FROM node:24-trixie AS develop
 
 WORKDIR /app
 

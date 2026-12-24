@@ -1,5 +1,5 @@
 # This stage installs our modules
-FROM node:24-bullseye
+FROM node:24-trixie
 
 ENV container=docker NODE_ENV=production
 WORKDIR /app
@@ -8,7 +8,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --prod
 
 # Then we copy over the modules from above onto a `slim` image
-FROM node:24-bullseye-slim
+FROM node:24-trixie-slim
 
 # If possible, run your container using `docker run --init`
 # Otherwise, you can use `tini`:
