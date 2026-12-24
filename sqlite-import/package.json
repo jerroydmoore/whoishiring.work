@@ -1,0 +1,1 @@
+{"name":"sqlite-import","version":"1.0.0","private":true,"dependencies":{"debug":"^4.4.3","node-fetch":"^2.7.0","pg":"^8.23.1","sequelize":"^5.22.5","sqlite3":"^5.1.7"}}
