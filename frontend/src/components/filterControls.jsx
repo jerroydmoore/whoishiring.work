@@ -85,7 +85,7 @@ const FilterControls = ({ onChange, searchPattern: initialSearchPattern, sort, f
               </Form.Label>
               <Col xs={12} sm={9} md={10}>
                 <FormControl
-                  placeholder='Use regular expressions to search among posts, e.g. "(sf|san francisco)"'
+                  placeholder='Regular expression, e.g. "/(sf|san francisco)/i" (i ignores case)'
                   aria-describedby="searchTitleLabel"
                   value={searchPattern}
                   onChange={updateFromFromControl(setSearchPattern)}
