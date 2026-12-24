@@ -1,5 +1,5 @@
 # This stage installs our modules
-FROM node:24-trixie
+FROM node:24-trixie AS production
 
 ENV container=docker NODE_ENV=production
 WORKDIR /app
@@ -29,5 +29,5 @@ FROM node:24-trixie AS develop
 WORKDIR /app
 
 RUN npm install -g nodemon
-COPY --from=0 /app .
+COPY --from=production /app .
 CMD nodemon --inspect ./src/server.js

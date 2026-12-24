@@ -94,8 +94,12 @@ Assume the npm ci has already run
 1. run audit in all folders of monorepo
 2. run tests in all folders of monorepo(?)
 
-### Containerizing the frontend
+### Production images
 
 ```sh
-docker run -p 8000:8000 --rm -e "VITE_API_URI=https://path/to/api/server" whoishiringwork_frontend
+docker build -t whoishiring-www ./frontend
+docker build -t whoishiring-api --target production ./backend
+docker build -t whoishiring-loader ./populate-hn-data
 ```
+
+The `whoishiring-www` image serves the built site on port 80 with [Caddy](https://caddyserver.com), and passes `/v1/*` to the API at `API_ADDRESS` (default `backend:8080`), so the site and the API share one address. Its caching and compression rules are in `./frontend/Caddyfile`. It speaks plain HTTP, so put a server that handles HTTPS in front of it.

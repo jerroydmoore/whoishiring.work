@@ -1,0 +1,47 @@
+# Used by the production image (Dockerfile). It speaks plain HTTP: whatever runs
+# in front of it handles HTTPS.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+
+	handle /v1/* {
+		reverse_proxy {$API_ADDRESS:backend:8080} {
+			# The loader runs every 15 minutes, so a short cache is enough.
+			# Errors are not cached.
+			@ok status 200 304
+			handle_response @ok {
+				header Cache-Control "public, max-age=300"
+				copy_response
+			}
+		}
+	}
+
+	# Vite puts a hash of the content in these file names.
+	@hashed {
+		path /assets/*
+		file {
+			root /srv
+		}
+	}
+	handle @hashed {
+		root * /srv
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		root * /srv
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	handle_errors 404 {
+		root * /srv
+		rewrite * /404.html
+		file_server
+	}
+}
