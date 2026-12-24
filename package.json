@@ -32,7 +32,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.11.0",
     "husky": "^9.1.7",
-    "jest": "^30.4.2",
+    "jest": "^30.5.2",
     "lint-staged": "^17.4.1",
     "prettier": "^3.9.6",
     "standard-version": "^9.5.0"
@@ -57,5 +57,12 @@
   },
   "dependencies": {
     "dotenv": "^17.4.2"
+  },
+  "overrides": {
+    "glob": "^14.0.8",
+    "test-exclude": {
+      ".": "^8.0.0",
+      "minimatch": "^11.0.22"
+    }
   }
 }
