@@ -1,3 +1,4 @@
+import { parseSearchPattern } from './searchRegex';
 import * as userPostService from './userPost';
 
 // Set VITE_API_URI to an empty string when the API is served from the same origin as the site.
@@ -36,7 +37,7 @@ const filterRegex = {
   visa: /\bvisa\b/i,
 };
 function filterPosts(filterFlags, searchPattern) {
-  const searchRegex = searchPattern && new RegExp(searchPattern);
+  const searchRegex = searchPattern && parseSearchPattern(searchPattern);
   return (post) => {
     for (const [name, isFilterOn] of Object.entries(filterFlags)) {
       if (isFilterOn && !filterRegex[name].test(post._body)) {
